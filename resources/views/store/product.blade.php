@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title',$product->name)
+@section('content')
+<section class="section"><div class="container"><div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><div class="product-img" style="height:330px;font-size:150px">{{ $product->image ?? '⚡' }}</div></div><div class="card"><p class="muted">{{ $product->brand }} · {{ $product->category->name }}</p><h1>{{ $product->name }}</h1><p>{{ $product->description }}</p><p class="muted">Наличност: {{ $product->stock }} бр.</p><p><span class="price">{{ number_format($product->price,2) }} лв.</span>@if($product->old_price)<span class="old">{{ number_format($product->old_price,2) }} лв.</span>@endif</p><form method="post" action="{{ route('cart.store', $product) }}">@csrf<label>Количество</label><input class="input" type="number" min="1" max="{{ $product->stock }}" name="quantity" value="1" style="max-width:140px;margin:8px 0 14px"><button class="btn">Добави в количката</button></form></div></div></div></section>
+@endsection
